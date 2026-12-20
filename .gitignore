@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tgz
+*.log
+.env*
+config.json
+persist/
+accessories/
+.DS_Store

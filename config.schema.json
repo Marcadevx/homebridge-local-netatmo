@@ -1,0 +1,41 @@
+{
+  "pluginAlias": "LocalNetatmo",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Local Netatmo"
+      },
+      "baseUrl": {
+        "title": "Local-Netatmo base URL",
+        "type": "string",
+        "format": "uri",
+        "default": "http://127.0.0.1:3000",
+        "description": "Address of the Local-Netatmo API as seen from Homebridge. Do not include /api/readings."
+      },
+      "apiToken": {
+        "title": "API token",
+        "type": "string",
+        "description": "Local-Netatmo API_TOKEN, without the Bearer prefix. Leave blank for an unauthenticated loopback service."
+      },
+      "pollInterval": {
+        "title": "Polling interval (seconds)",
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 3600,
+        "default": 30
+      }
+    },
+    "required": ["baseUrl"]
+  },
+  "layout": [
+    "name",
+    "baseUrl",
+    { "key": "apiToken", "type": "password" },
+    "pollInterval"
+  ]
+}

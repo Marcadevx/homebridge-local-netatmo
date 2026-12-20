@@ -1,0 +1,35 @@
+{
+  "name": "homebridge-local-netatmo",
+  "displayName": "Homebridge Local Netatmo",
+  "version": "0.1.0-beta.1",
+  "description": "Expose Local-Netatmo weather sensors to Apple Home through Homebridge.",
+  "author": "Marcadevx",
+  "license": "MIT",
+  "homepage": "https://github.com/Marcadevx/homebridge-local-netatmo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Marcadevx/homebridge-local-netatmo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Marcadevx/homebridge-local-netatmo/issues"
+  },
+  "keywords": ["homebridge-plugin", "supports-hap", "netatmo", "weather", "homekit"],
+  "type": "module",
+  "main": "dist/index.js",
+  "files": ["dist/*.js", "config.schema.json"],
+  "engines": {
+    "node": "^22.20.0 || ^24 || ^26",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "homebridge": "^2.6.0",
+    "typescript": "^6.0.3"
+  }
+}
